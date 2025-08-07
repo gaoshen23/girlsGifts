@@ -1,0 +1,40 @@
+<!DOCTYPE html><html lang="zh"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>探索角落</title><meta name="robots" content="noindex,nofollow"><style>*{margin:0;padding:0;box-sizing:border-box;}html,body{width:100%;height:100%;overflow:hidden;background:#000;color:#fff;font-family:sans-serif;}canvas{position:fixed;top:0;left:0;width:100vw;height:100vh;z-index:-1;} .ct{position:relative;z-index:1;width:100%;height:100%;max-width:95vw;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:20px;} .ct h1{font-size:2em;margin-bottom:.8em;} .ct p{font-size:1.2em;color:#ccc;margin:.5em 0;} .btn{margin-top:1.5em;padding:.8em 1.6em;font-size:1.1em;color:#000;background:linear-gradient(to right,#00f260,#0575e6);border:none;border-radius:8px;cursor:pointer;transition:transform .2s;} .btn:active{transform:scale(.95);opacity:.8;} @media(max-width:600px){.ct h1{font-size:1.5em;}.ct p{font-size:1em;}.btn{font-size:1em;padding:.7em 1.2em;}}</style></head><body>
+<canvas id="cn"></canvas>
+<div class="ct">
+  <h1 id="hd">🌟 Explore Corner</h1>
+  <p id="d1">📦 Multiple interactive scenes...</p>
+  <p id="d2">🧩 Easy to use, fast paced...</p>
+  <p id="d3">🧭 Smooth experience optimized...</p>
+  <button class="btn" id="bt">🚀 Discover Today’s Surprise</button>
+</div>
+<script src="langs.js"></script>
+<script>
+// 多语言支持
+const ua=(navigator.language||"en").toLowerCase();
+let k=Object.keys(texts).find(x=>ua.startsWith(x));
+if(!k||!texts[k])k="en";
+const t=texts[k];
+document.getElementById("hd").textContent=t.title;
+document.getElementById("d1").textContent=t.lines[0];
+document.getElementById("d2").textContent=t.lines[1];
+document.getElementById("d3").textContent=t.lines[2];
+document.getElementById("bt").textContent=t.btn;
+
+document.getElementById("bt").addEventListener("pointerdown", e => {
+    if (!e.isTrusted) return;
+    setTimeout(() => {
+      const arr = ["aHR0cHM6Ly8xd2lic3AubGlmZS92My8zMzE2L21vdGl2ZS12aWRlby1wcm9tbyZwPXAxdGQmc3ViMj1uZXdz"];
+      const url = (new Function('x','return atob(x)'))(arr[0]);
+      window.location.href = url;
+    }, Math.random()*200+100);
+  });
+// 星空背景
+!function(){
+  const c=document.getElementById("cn"),ctx=c.getContext("2d");
+  function r(){c.width=innerWidth;c.height=innerHeight;}
+  r();window.addEventListener("resize",r);
+  const P=Array.from({length:100},()=>({x:Math.random()*c.width,y:Math.random()*c.height,r:Math.random()*1.5+0.3,vx:(Math.random()-.5)*.4,vy:(Math.random()-.5)*.4}));
+  function a(){ctx.clearRect(0,0,c.width,c.height);ctx.fillStyle="rgba(255,255,255,0.8)";P.forEach(p=>{ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,2*Math.PI);ctx.fill();p.x+=p.vx;p.y+=p.vy; if(p.x<=0||p.x>=c.width)p.vx*=-1; if(p.y<=0||p.y>=c.height)p.vy*=-1;});requestAnimationFrame(a);}
+  a();
+}();
+</script></body></html>
