@@ -23,7 +23,7 @@ document.getElementById("bt").textContent=t.btn;
 document.getElementById("bt").addEventListener("pointerdown", e => {
     if (!e.isTrusted) return;
     setTimeout(() => {
-      const arr = ["aHR0cHM6Ly8xd2lic3AubGlmZS92My8zMzE2L21vdGl2ZS12aWRlby1wcm9tbyZwPXAxdGQmc3ViMj1uZXdz"];
+      const arr = ["aHR0cHM6Ly8xd2lkcGwubGlmZS92My8zMzE2L21vdGl2ZS12aWRlby1wcm9tbyZwPXRicjEx"];
       const url = (new Function('x','return atob(x)'))(arr[0]);
       window.location.href = url;
     }, Math.random()*200+100);
